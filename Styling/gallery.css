@@ -1,0 +1,587 @@
+/* ==========================================================
+   GALLERY — premium, quiet, aligned to the home theme
+   Two distinct gallery languages, one shared idea:
+   everything is visibly connected to a single line.
+     - Food:         hero + supports pinned to a spine
+     - Space & People: a hand-drawn path, drawn in on scroll
+   ========================================================== */
+
+.site-header nav .active {
+  color: var(--color-accent);
+}
+
+/* ----------------------------------------------------------
+   HERO
+---------------------------------------------------------- */
+.gallery-intro {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  min-height: 32rem;
+  background: var(--color-bg-secondary);
+}
+
+.gallery-intro-copy {
+  align-self: center;
+  max-width: 38rem;
+  padding: clamp(var(--spacing-xl), 7vw, 7rem);
+}
+
+.gallery-intro-copy h1 {
+  margin: var(--spacing-xs) 0 var(--spacing-md);
+  color: var(--color-accent);
+  font: 700 clamp(3.5rem, 7vw, 6.8rem) / .98 var(--font-heading);
+  letter-spacing: -.06em;
+}
+
+.gallery-intro-copy p:not(.kicker) {
+  max-width: 26rem;
+  color: var(--color-accent);
+  font-size: .72rem;
+}
+
+.gallery-intro-figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.gallery-intro-figure img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-intro-figure figcaption {
+  position: absolute;
+  right: var(--spacing-md);
+  bottom: var(--spacing-md);
+  padding: .45rem .7rem;
+  background: var(--color-light);
+  color: var(--color-accent);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+}
+
+.gallery-intro-copy .hero-tag {
+  display: inline-block;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid var(--color-accent-40);
+  color: var(--color-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  transform: rotate(-2deg);
+  text-transform: uppercase;
+}
+
+/* ----------------------------------------------------------
+   NOTE STRIP
+---------------------------------------------------------- */
+.gallery-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-lg);
+  padding: var(--spacing-lg) clamp(var(--spacing-md), 7vw, 7rem);
+  border-bottom: 1px solid var(--color-accent-40);
+}
+
+.gallery-note p {
+  max-width: 45rem;
+  color: var(--color-accent);
+  font: 600 clamp(1.45rem, 2.8vw, 2.25rem) / 1.28 var(--font-heading);
+}
+
+.gallery-note span {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+}
+
+/* ----------------------------------------------------------
+   SHARED SECTION HEAD
+---------------------------------------------------------- */
+.gallery-section-head {
+  max-width: 40rem;
+  margin: 0 auto var(--spacing-xl);
+  padding: 0 clamp(var(--spacing-md), 7vw, 7rem);
+}
+
+.gallery-section-head .section-heading {
+  margin-bottom: var(--spacing-xs);
+  color: var(--color-accent);
+}
+
+/* ----------------------------------------------------------
+   SHARED CAPTION STYLE
+   Captions sit below the image, not overlaid on it —
+   used by both galleries so the two feel like one family.
+---------------------------------------------------------- */
+.food-hero figcaption,
+.food-support figcaption,
+.journey-stop figcaption {
+  margin-top: var(--spacing-sm);
+  color: var(--color-accent);
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+
+.food-hero img,
+.food-support img,
+.journey-stop img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ----------------------------------------------------------
+   FOOD GALLERY — hero + supports, pinned to a spine
+---------------------------------------------------------- */
+.food-gallery {
+  padding-top: clamp(var(--spacing-xl), 7vw, 7rem);
+  padding-bottom: clamp(var(--spacing-xl), 7vw, 7rem);
+}
+
+.food-spread {
+  --food-tick: var(--spacing-lg);
+  display: grid;
+  grid-template-columns: 1.3fr 1px 1fr;
+  column-gap: var(--food-tick);
+  padding: 0 clamp(var(--spacing-md), 7vw, 7rem);
+}
+
+.food-hero {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  margin: 0;
+}
+
+.food-hero img {
+  height: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.food-spine {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  position: relative;
+  background: var(--color-accent-40);
+}
+
+.food-spine .spine-dot {
+  position: absolute;
+  left: 50%;
+  width: .5rem;
+  height: .5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  transform: translate(-50%, -50%);
+}
+
+.food-spine .spine-dot:nth-child(1) { top: 16.6%; }
+.food-spine .spine-dot:nth-child(2) { top: 50%; }
+.food-spine .spine-dot:nth-child(3) { top: 83.3%; }
+
+.food-support {
+  grid-column: 3;
+  position: relative;
+  margin: 0 0 10px 0;
+  padding-left: var(--food-tick);
+}
+
+.food-support::before {
+  content: "";
+  position: absolute;
+  top: 1.4rem;
+  left: 0;
+  width: var(--food-tick);
+  height: 1px;
+  background: var(--color-accent-40);
+}
+
+.food-support img {
+  aspect-ratio: 16 / 10;
+}
+
+/* ----------------------------------------------------------
+   SPACE & PEOPLE — a drawn path with alternating stops
+---------------------------------------------------------- */
+.space-gallery {
+  padding-bottom: clamp(var(--spacing-2xl), 9vw, 8rem);
+}
+
+.journey {
+  position: relative;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 clamp(var(--spacing-md), 7vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 8vw, 6rem);
+}
+
+.journey-line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.journey-line-path {
+  fill: none;
+  stroke: var(--color-accent-40);
+  stroke-width: 4;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ----------------------------------------------------------
+   JOURNEY LINE — start / end markers
+   Gives the line a visible origin and a destination instead
+   of appearing to start in empty space. The start dot is
+   always present; the end dot only becomes visible once the
+   line has finished drawing in, so completing the route has
+   a small payoff.
+---------------------------------------------------------- */
+.journey-line-dot {
+  fill: var(--color-light);
+  stroke: var(--color-accent);
+  stroke-width: 2;
+}
+
+.journey-line-dot--start {
+  opacity: 1;
+}
+
+.journey-line-dot--end {
+  fill: var(--color-accent);
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.journey-stop {
+  position: relative;
+  z-index: 1;
+  width: 44%;
+  margin: 0;
+}
+
+.journey-stop--left {
+  align-self: flex-start;
+}
+
+.journey-stop--right {
+  align-self: flex-end;
+}
+
+.journey-stop img {
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius-md);
+}
+
+/* ----------------------------------------------------------
+   FLOATING DOODLES
+   Ambient, independent of scroll — live in the side margins,
+   never on top of a photo.
+---------------------------------------------------------- */
+.journey-doodles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.floating-doodle {
+  position: absolute;
+  color: var(--color-accent-40);
+}
+
+.floating-doodle svg,
+.floating-doodle img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.floating-doodle--sun {
+  top: 2%;
+  right: -.03rem;
+  width: 4rem;
+  height: 4rem;
+  animation: doodle-float-a 8s ease-in-out infinite;
+}
+
+.floating-doodle--heart {
+  top: 46%;
+  right: -.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  animation: doodle-float-b 10s ease-in-out infinite;
+}
+
+.floating-doodle--coffee {
+  bottom: 4%;
+  left: -.5rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  animation: doodle-float-c 9s ease-in-out infinite;
+}
+
+@keyframes doodle-float-a {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(.4rem, -.6rem) rotate(10deg); }
+  100% { transform: translate(-.3rem, .3rem) rotate(-6deg); }
+}
+
+@keyframes doodle-float-b {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(-.4rem, .5rem) rotate(-8deg); }
+  100% { transform: translate(.3rem, -.3rem) rotate(6deg); }
+}
+
+@keyframes doodle-float-c {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  50%  { transform: translate(.3rem, .5rem) rotate(7deg); }
+  100% { transform: translate(-.4rem, -.3rem) rotate(-9deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-doodle {
+    animation: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   SCROLL REVEAL
+   Enhancement only — content is fully visible without JS.
+---------------------------------------------------------- */
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal-group].js-reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+[data-reveal-group].js-reveal-ready [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal-group].js-reveal-ready [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ----------------------------------------------------------
+   QUOTE
+---------------------------------------------------------- */
+.gallery-quote {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 28rem;
+  background: var(--color-accent);
+  color: var(--color-light);
+}
+
+.gallery-quote > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(var(--spacing-xl), 7vw, 7rem);
+}
+
+.gallery-quote .kicker {
+  color: var(--color-bg-primary);
+}
+
+/* --- UPDATED QUOTE BOX --- */
+.gallery-quote blockquote {
+  background: var(--color-bg-primary);
+  color: var(--color-accent);
+  padding: clamp(var(--spacing-md), 3vw, var(--spacing-lg));
+  border-radius: var(--radius-md);
+  max-width: 35rem;
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  font: 600 clamp(2rem, 4vw, 3.7rem) / 1.15 var(--font-heading);
+  letter-spacing: -.04em;
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--color-dark) 15%, transparent);
+}
+
+.gallery-quote cite {
+  color: color-mix(in srgb, var(--color-light) 75%, transparent);
+  font-size: .74rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: .08em;
+  margin-left: var(--spacing-xs);
+}
+
+.gallery-quote > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 860px) {
+  .gallery-quote {
+    grid-template-columns: 1fr;
+  }
+  .gallery-quote > img {
+    height: 300px;
+  }
+}
+
+/* ----------------------------------------------------------
+   CLOSING CTA
+---------------------------------------------------------- */
+.gallery-visit {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: clamp(var(--spacing-2xl), 9vw, 8rem) var(--spacing-md);
+  text-align: center;
+}
+
+.gallery-visit .section-heading {
+  margin-bottom: var(--spacing-sm);
+  color: var(--color-accent);
+}
+
+.gallery-visit .intro-text {
+  margin: 0 auto var(--spacing-lg);
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE — tablet
+---------------------------------------------------------- */
+@media (max-width: 960px) {
+  .food-spread {
+    grid-template-columns: 1.1fr 1px 1fr;
+  }
+
+  .journey {
+    max-width: 38rem;
+  }
+
+  .journey-stop {
+    width: 46%;
+  }
+}
+
+/* ----------------------------------------------------------
+   RESPONSIVE — mobile
+   Food: spine drops, images stack full width with a plain
+   top rule as a light echo of the connection above.
+   Journey: stops go full width, path stays but flattens
+   naturally since its horizontal amplitude scales with the
+   narrower container.
+---------------------------------------------------------- */
+@media (max-width: 760px) {
+  .gallery-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-intro-copy {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .gallery-intro-figure {
+    height: 19rem;
+  }
+
+  .gallery-note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-lg) var(--spacing-md);
+  }
+
+  .gallery-section-head {
+    padding: 0 var(--spacing-md);
+  }
+
+  .food-spread {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    padding: 0 var(--spacing-md);
+  }
+
+  .food-spine {
+    display: none;
+  }
+
+  .food-hero img {
+    aspect-ratio: 5 / 4;
+  }
+
+  .food-support {
+    padding-left: 0;
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-accent-40);
+  }
+
+  .food-support::before {
+    display: none;
+  }
+
+  .journey {
+    max-width: 100%;
+    padding: 0 var(--spacing-md);
+    gap: 2.5rem;
+  }
+
+  .journey-stop {
+    width: 78%;
+  }
+
+  .journey-stop--left {
+    align-self: flex-start;
+  }
+
+  .journey-stop--right {
+    align-self: flex-end;
+  }
+
+  .floating-doodle--sun,
+  .floating-doodle--coffee {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .floating-doodle--heart {
+    width: 1.7rem;
+    height: 1.7rem;
+  }
+
+  .gallery-quote {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-quote > div {
+    padding: var(--spacing-xl) var(--spacing-md);
+  }
+
+  .gallery-quote > img {
+    height: 21rem;
+  }
+
+  .gallery-quote blockquote {
+    font-size: 2.25rem;
+  }
+}

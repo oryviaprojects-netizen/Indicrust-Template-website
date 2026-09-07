@@ -1,0 +1,410 @@
+/* ==========================================================
+   SITE HEADER & PLACEHOLDER
+   ========================================================== */
+#navbar-placeholder {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 82px; /* Reserves the exact height instantly */
+  width: 100%;
+  background: var(--color-bg-primary); /* Hides any loading delay with a solid background */
+  display: block;
+}
+
+/* Adjust the reserved height for mobile */
+@media (max-width: 700px) {
+  #navbar-placeholder {
+    min-height: 68px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 90; /* Above the hamburger and the full-screen overlay */
+  left: var(--spacing-sm);
+  top: -4rem;
+  background: var(--color-light);
+  color: var(--color-accent);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  top: var(--spacing-sm);
+}
+
+.site-header {
+  height: 82px;
+  background: var(--color-bg-primary);
+  padding-inline: clamp(var(--spacing-md), 5vw, 5rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-accent-40);
+  width: 100%;
+}
+
+.logo img {
+  display: block;
+  height: 64px;
+  width: auto;
+}
+
+.logo span {
+  margin-left: 10px;
+}
+
+.site-header nav {
+  display: flex;
+  gap: clamp(var(--spacing-md), 3vw, var(--spacing-xl));
+  align-items: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.site-header nav a:not(.nav-book):hover {
+  color: var(--color-accent-70);
+}
+
+/* 1. Active Link Underline (Desktop) */
+.site-header nav a.active:not(.nav-book) {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1.5px;
+}
+
+.nav-book {
+  background: var(--color-accent);
+  color: var(--color-light);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.menu-toggle {
+  display: none;
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+.site-footer {
+  position: relative;
+  background: var(--color-accent);
+  color: color-mix(in srgb, var(--color-light) 75%, transparent);
+  padding-inline: clamp(var(--spacing-md), 7vw, 7rem);
+  padding-top: clamp(var(--spacing-xl), 7vw, 6rem);
+  overflow: hidden;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--spacing-xl);
+  padding-bottom: var(--spacing-2xl);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+}
+
+.footer-brand .logo {
+  color: var(--color-light);
+}
+
+.footer-brand .logo img {
+  height: 48px;
+  width: auto;
+}
+
+.footer-tagline {
+  margin-top: var(--spacing-md);
+  max-width: 20rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-heading {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-bg-primary);
+  margin-bottom: 6px;
+}
+
+.footer-links,
+.footer-contact,
+.footer-social {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+}
+
+.footer-links a,
+.footer-contact a,
+.footer-address,
+.footer-social a {
+  font-size: 14px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--color-light) 95%, transparent);
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-contact a:hover,
+.footer-social a:hover {
+  color: var(--color-dark);
+}
+
+.footer-word {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+  font-size: clamp(5rem, 16vw, 13rem);
+  color: color-mix(in srgb, var(--color-light) 25%, transparent);
+  text-align: center;
+  padding-block: var(--spacing-md);
+  user-select: none;
+  white-space: nowrap;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: var(--spacing-lg);
+  border-top: 1px solid color-mix(in srgb, var(--color-light) 15%, transparent);
+  font-size: 0.82rem;
+}
+
+.footer-bottom a:hover {
+  color: var(--color-bg-secondary);
+}
+
+/* ==========================================================
+   RESPONSIVE — TABLET
+   ========================================================== */
+@media (max-width: 860px) {
+  .site-header nav { gap: var(--spacing-md); }
+
+  .footer-top {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-lg) var(--spacing-xl);
+  }
+  .footer-brand { grid-column: 1 / -1; }
+}
+
+/* ==========================================================
+   RESPONSIVE — MOBILE
+   ========================================================== */
+@media (max-width: 700px) {
+
+  /* ----------------------------------------------------------
+     HEADER — hamburger becomes a fixed corner button
+  ---------------------------------------------------------- */
+  .site-header { height: 68px; }
+
+  .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+    z-index: 80;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    min-height: 2px;
+    flex-shrink: 0; 
+    background: var(--color-accent);
+    border-radius: var(--radius-full);
+    
+    will-change: transform, opacity; 
+    backface-visibility: hidden; 
+    
+    transition: transform 0.4s cubic-bezier(0.65, 0, 0.35, 1),
+                opacity 0.25s ease;
+  }
+
+  .menu-toggle.open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .menu-toggle.open span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ----------------------------------------------------------
+     NAV OVERLAY — Full Screen Fixed Menu (Under Header)
+  ---------------------------------------------------------- */
+  .site-header nav {
+    position: fixed; 
+    top: 68px; 
+    left: 0;
+    width: 100vw;
+    height: calc(100dvh - 68px); 
+    z-index: 40; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-lg);
+    background: var(--color-accent);
+    
+    will-change: clip-path, visibility;
+    backface-visibility: hidden;
+    transform: translateZ(0); 
+
+    clip-path: circle(0% at 100% 100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.7s;
+  }
+  
+  .site-header nav.open {
+    clip-path: circle(150% at 100% 100%);
+    visibility: visible;
+    pointer-events: auto;
+    transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  .site-header nav.closing {
+    clip-path: circle(0% at 0% 100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: clip-path 0.7s cubic-bezier(0.76, 0, 0.24, 1), visibility 0.7s 0.7s; 
+  }
+
+  /* ----------------------------------------------------------
+     MOBILE NAV LINKS & BUTTON
+  ---------------------------------------------------------- */
+  .site-header nav a {
+    color: var(--color-light);
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 8vw, 3rem); 
+    font-weight: 700;
+    text-decoration: none;
+    
+    opacity: 0;
+    transform: translateY(1.5rem) translateZ(0);
+    
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), 
+                transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .site-header nav.open a {
+    opacity: 1;
+    transform: translateZ(0); 
+  }
+
+  /* Active Link Underline (Mobile) - Excludes the button */
+  .site-header nav a.active:not(.header-cta) {
+    color: var(--color-light);
+    text-decoration: underline;
+    text-decoration-color: var(--color-light);
+    text-underline-offset: 8px;
+    text-decoration-thickness: 3px;
+  }
+
+  /* Stagger the links in on open */
+  .site-header nav.open a:nth-child(1) { transition-delay: 0.15s; }
+  .site-header nav.open a:nth-child(2) { transition-delay: 0.15s; }
+  .site-header nav.open a:nth-child(3) { transition-delay: 0.15s; }
+  .site-header nav.open a:nth-child(4) { transition-delay: 0.15s; }
+  .site-header nav.open a:nth-child(5) { transition-delay: 0.15s; }
+
+  /* Mobile Book a Table Button */
+  .site-header nav a.header-cta {
+    display: inline-block;
+    padding: 1rem 2.5rem;
+    font-size: 1.15rem;
+    font-family: var(--font-body); 
+    background: var(--color-bg-primary) !important;
+    color: var(--color-accent) !important;
+    border: none; 
+    border-radius: var(--radius-full);
+    margin-top: var(--spacing-lg);
+    text-decoration: none;
+  }
+  
+  /* Body scroll lock while the overlay is open */
+  body.nav-open {
+    overflow: hidden;
+  }
+}
+
+/* Respect reduced motion: skip the clip-path choreography
+   entirely and just show/hide the menu. */
+@media (prefers-reduced-motion: reduce) {
+  .site-header nav,
+  .site-header nav.open,
+  .site-header nav.closing,
+  .menu-toggle span,
+  .site-header nav a {
+    transition: none !important;
+  }
+}
+
+/* ==========================================================
+   UNIVERSAL HERO LOAD ANIMATION
+   ========================================================== */
+
+@keyframes heroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero .gallery-intro-copy > *,
+.animate-hero .hero-content > *,
+.animate-hero .menu-hero-copy > *,
+.animate-hero figure,
+.animate-hero > img {
+  opacity: 0; 
+  animation: heroFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hero .kicker,
+.animate-hero .hero-label,
+.animate-hero .hero-tag {
+  animation-delay: 0.1s;
+}
+
+.animate-hero h1,
+.animate-hero .main-page-heading {
+  animation-delay: 0.2s;
+}
+
+.animate-hero p:not(.kicker):not(.hero-tag):not(.hero-label) {
+  animation-delay: 0.35s;
+}
+
+.animate-hero .actions,
+.animate-hero .hero-address {
+  animation-delay: 0.5s;
+}
+
+.animate-hero figure,
+.animate-hero > img {
+  animation-delay: 0.4s;
+}

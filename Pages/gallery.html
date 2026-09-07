@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A look inside Indicrust Pizzeria & Cafe in Barra — 100% pure vegetarian pizzas, legendary burgers, and the moments around the table.">
+  <title>Gallery — Indicrust Pizzeria & Cafe</title>
+  
+  <link rel="preload" href="../Components/navbar.html" as="fetch" crossorigin="anonymous">
+  <link rel="preload" href="../Components/footer.html" as="fetch" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="../Styling/style.css">
+  <link rel="stylesheet" href="../Styling/gallery.css">
+  <link rel="stylesheet" href="../Styling/components.css"> 
+</head>
+<body>
+    <a class="skip-link" href="#gallery-content">Skip to gallery</a>
+    
+    <div id="navbar-placeholder"></div>
+  
+  <main id="gallery-content">
+
+    <!-- ============================================
+         HERO
+    ============================================= -->
+   <section class="gallery-intro animate-hero">
+      <div class="gallery-intro-copy">
+        <p class="hero-tag">INDICRUST IN MOMENTS</p>
+        <h1>A place for<br><em>great taste.</em></h1>
+        <p>Fresh house-made dough, generous plates, and the people who make the room come alive.</p>
+      </div>
+
+      <figure class="gallery-intro-figure">
+        <img src="../assets/gallery-pizza-hands.png" alt="Friends passing a slice of freshly made Indicrust pizza">
+        <figcaption>Share the best slice.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================
+         NOTE STRIP
+    ============================================= -->
+    <section class="gallery-note">
+      <p>Come for the burgers. Stay for the pizza. Leave with a craving to return.</p>
+      <span>Indicrust Pizzeria · Barra</span>
+    </section>
+
+    <!-- ============================================
+         FOOD GALLERY
+    ============================================= -->
+    <section class="food-gallery section" aria-labelledby="food-gallery-title">
+      <div class="gallery-section-head">
+        <p class="kicker">The delicious part</p>
+        <h2 class="section-heading" id="food-gallery-title">Made for the middle of the table.</h2>
+        <p class="intro-text text-muted">100% pure mozzarella, scratch-made bases, and the legendary bites that make a meal feel like a party.</p>
+      </div>
+
+      <div class="food-spread" data-reveal-group>
+
+        <figure class="food-hero" data-reveal>
+          <img src="../assets/gallery-pizza-hands.png" alt="Indicrust pizza being shared at the table">
+          <figcaption>Pass the next slice</figcaption>
+        </figure>
+
+        <div class="food-spine" aria-hidden="true">
+          <span class="spine-dot"></span>
+          <span class="spine-dot"></span>
+          <span class="spine-dot"></span>
+        </div>
+
+        <figure class="food-support" data-reveal>
+          <img src="../assets/retro-table-spread.png" alt="Cheese Patty Burger and sides on a table">
+          <figcaption>Burgers, first</figcaption>
+        </figure>
+
+        <figure class="food-support" data-reveal>
+          <img src="../assets/retro-table-spread.png" alt="Fresh house-made pizza close-up">
+          <figcaption>Made from scratch</figcaption>
+        </figure>
+
+        <figure class="food-support" data-reveal>
+          <img src="../assets/gallery-pizza-hands.png" alt="Pizza combos and shared plates">
+          <figcaption>Always shareable</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ============================================
+         SPACE & PEOPLE GALLERY
+    ============================================= -->
+    <section class="space-gallery section" aria-labelledby="space-gallery-title">
+      <div class="gallery-section-head">
+        <p class="kicker">The room, the people</p>
+        <h2 class="section-heading" id="space-gallery-title">Find your favourite corner.</h2>
+        <p class="intro-text text-muted">A clean ambience, a cozy family booth, and the friendly faces that turn a pizzeria into a local favorite.</p>
+      </div>
+
+      <div class="journey" data-reveal-group>
+
+        <svg class="journey-line" aria-hidden="true">
+          <path class="journey-line-path"></path>
+          <circle class="journey-line-dot journey-line-dot--start" r="7"></circle>
+          <circle class="journey-line-dot journey-line-dot--end" r="7"></circle>
+        </svg>
+
+        <div class="journey-doodles" aria-hidden="true">
+          <span class="floating-doodle floating-doodle--sun">
+           <img src="../assets/gallery-food-cutout.png" alt="">
+          </span>
+
+          <span class="floating-doodle floating-doodle--heart">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M20 32 C 6 22 4 12 12 8 C 17 5.5 20 10 20 13 C 20 10 23 5.5 28 8 C 36 12 34 22 20 32 Z"
+                    stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+            </svg>
+          </span>
+
+          <span class="floating-doodle floating-doodle--coffee">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M9 15 H26 V23 C26 27 22.5 30 18 30 C13.5 30 9 27 9 23 Z"
+                    stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path>
+              <path d="M26 17 H29.5 C32 17 33.5 19.5 31.5 22 C30.3 23.4 28.4 23.7 26 23.4"
+                    stroke="currentColor" stroke-width="1.4"></path>
+              <path d="M13 10 C 13 8 15 8 15 6 M18.5 10 C 18.5 8 20.5 8 20.5 6"
+                    stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path>
+            </svg>
+          </span>
+        </div>
+
+        <figure class="journey-stop journey-stop--left" data-reveal>
+          <img src="../assets/retro-cafe-interior.png" alt="Clean booth seating at Indicrust">
+          <figcaption>The booth</figcaption>
+        </figure>
+
+        <figure class="journey-stop journey-stop--right" data-reveal>
+          <img src="../assets/happy-customers.png" alt="Guests enjoying pizzas together">
+          <figcaption>Good company</figcaption>
+        </figure>
+
+        <figure class="journey-stop journey-stop--left" data-reveal>
+          <img src="../assets/retro-cafe-interior.png" alt="Indicrust interior with warm lighting">
+          <figcaption>The vibe</figcaption>
+        </figure>
+
+        <figure class="journey-stop journey-stop--right" data-reveal>
+          <img src="../assets/happy-customers.png" alt="Happy guests catching up over food">
+          <figcaption>Our community</figcaption>
+        </figure>
+
+        <figure class="journey-stop journey-stop--left" data-reveal>
+          <img src="../assets/happy-customers.png" alt="Friends enjoying a meal together">
+          <figcaption>Stay a little longer</figcaption>
+        </figure>
+
+        <figure class="journey-stop journey-stop--right" data-reveal>
+          <img src="../assets/happy-customers.png" alt="People gathered around a large pizza">
+          <figcaption>Pizza nights, together</figcaption>
+        </figure>
+
+      </div>
+    </section>
+
+    <!-- ============================================
+         QUOTE
+    ============================================= -->
+   <section class="gallery-quote">
+      <div>
+        <p class="kicker">Good words</p>
+        <blockquote>"Absolute gem! The food quantity is impressive... truly worth every penny."</blockquote>
+        <cite>— Local Guide Review</cite>
+      </div>
+      <img src="../assets/happy-customers.png" alt="Friends enjoying a meal at Indicrust">
+    </section>
+
+    <!-- ============================================
+         CLOSING CTA
+    ============================================= -->
+    <section class="gallery-visit">
+      <p class="kicker">Come make a memory</p>
+      <h2 class="section-heading">Your table is waiting.</h2>
+      <p class="intro-text text-muted">Crispy burgers, cheesy pizzas, or just a quick snack — we have a seat for you.</p>
+      <a class="btn btn-primary" href="https://wa.me/916394972072?text=Hello%20Indicrust%20Barra!%20I%20would%20like%20to%20book%20a%20table.%0A%0AName%3A%20%0ADate%3A%20%0ATime%3A%20%0AGuests%3A%20" target="_blank" rel="noopener">Book a table ↗</a>
+    </section>
+
+  </main>
+
+ <div id="footer-placeholder"></div>
+
+  <script src="../Logic/home.js"></script>
+  <script src="../Logic/gallery.js"></script>
+  <script src="../Logic/global.js"></script>
+</body>
+</html>
