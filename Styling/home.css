@@ -73,7 +73,7 @@ main {
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-lg);
   flex-wrap: wrap;
   margin-top: var(--spacing-lg);
 }
@@ -181,9 +181,12 @@ main {
 }
 
 .inline-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  height: fit-content;
+  margin-top: 0;
   color: var(--color-accent);
-  margin-top: var(--spacing-lg);
 }
 
 .welcome figure {
